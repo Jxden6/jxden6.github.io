@@ -17,7 +17,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  site: "https://jxden6.github.io/", // your site url
+  site: "https://jadensworkbench.com/", // your site url
   title: "Jaden's Workbench",
   slogan: "From PCBs to Videos, Always Producing",
   description: "A place for all my projects and ideas!",

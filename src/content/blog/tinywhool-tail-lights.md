@@ -1,7 +1,7 @@
 ---
 title: Tiny Whoop Tail Lights
 summary: Tiny Whoop BT2.0 Battery Connector Tail lights
-date: 2026-12-10
+date: 2026-12-20
 status: active
 tags: [electronics, kicad]
 ---

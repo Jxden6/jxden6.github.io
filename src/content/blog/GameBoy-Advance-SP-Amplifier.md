@@ -1,7 +1,7 @@
 ---
 title: GameBoy Advance SP Audio Amplifier
 summary: An audio amplifier for the GameBoy Advance SP. 
-date: 2026-12-19
+date: 2026-12-20
 status: idea
 tags: [Texas Instruments, GameBoy, DIY]
 ---

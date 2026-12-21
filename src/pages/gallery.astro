@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image, getImage } from 'astro:assets';
+
+// Finds every image in src/assets/gallery/ automatically.
+const modules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,avif,gif}', { eager: true });
+
+// Set to false to hide the text under each picture.
+const showCaptions = false;
+
+const images = await Promise.all(
+  Object.entries(modules).map(async ([path, mod]) => {
+    const name = path.split('/').pop().replace(/\.[^.]+$/, '');
+    // The caption is the file name with dashes and underscores turned into spaces,
+    // so "first-flight.jpg" shows as "first flight".
+    const caption = name.replace(/[-_]+/g, ' ');
+    // A 1600px-wide copy to open when someone clicks, so huge photos don't load.
+    const full = await getImage({ src: mod.default, width: 1600 });
+    return { name, caption, thumb: mod.default, fullUrl: full.src };
+  })
+);
+
+// A to Z by file name. For newest first, swap a and b.
+images.sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout title="Gallery">
+  <h1 class="text-4xl font-bold mb-2 text-gray-900 dark:text-white">Gallery</h1>
+  <p class="text-xl mb-8 text-gray-600 dark:text-gray-300">Photos from my projects.</p>
+
+  {images.length === 0 && (
+    <p class="text-gray-600 dark:text-gray-300">No images yet.</p>
+  )}
+
+  <ul class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    {images.map((img) => (
+      <li>
+        <a href={img.fullUrl} target="_blank" rel="noopener">
+          <Image
+            src={img.thumb}
+            alt={img.caption}
+            width={600}
+            height={600}
+            loading="lazy"
+            class="w-full aspect-square object-cover rounded-card border border-gray-200 dark:border-gray-700 hover:opacity-90 transition"
+          />
+        </a>
+        {showCaptions && (
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{img.caption}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

@@ -1,7 +1,7 @@
 ---
 title: Nintendo DS Lite Tactile Mod
 summary: A modification for the Nintendo DS to convert it to Alps Tactile Switches.
-date: 2026-12-21
+date: 2026-12-20
 tags: [NDSL, Modding, PCB Design]
 ---
 

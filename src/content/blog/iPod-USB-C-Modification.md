@@ -1,7 +1,7 @@
 ---
 title: iPod USB-C Modification
 summary: A modification for the Apple iPod to allow users to charge and transfer data with a USB-C cable.
-date: 2026-12-19
+date: 2026-12-20
 status: shipped
 tags: [iPod, Modding, PCB Design]
 ---
